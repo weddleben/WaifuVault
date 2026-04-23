@@ -35,9 +35,9 @@ You mut create a file called `postgres.env` and fill in the following info
 | Setting           | Description                                                      |
 |-------------------|------------------------------------------------------------------|
 | POSTGRES_USER     | The user to authenticate with pg                                 |
-| POSTGRES_PASSWORD | The user to authenticate with pg                                 |
+| POSTGRES_PASSWORD | The password to authenticate with pg                             |
 | POSTGRES_DB       | The DB to use                                                    |
-| POSTGRES_PORT     | The port PG will use (defaults to `5004` if using docker-compose | 
+| POSTGRES_PORT     | The port PG will use (defaults to `5004` if using docker-compose)| 
 
 If you are using PG in the supplied docker-compose file, the port above must reflect those in the docker file
 
@@ -68,7 +68,7 @@ Optional Settings
 
 | Setting                     | Description                                                                                                                                                                                                                                                                                           |
 |-----------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| BLOCKED_MIME_TYPES          | Comma seperated list of MIME types that will be blocked from being uploaded                                                                                                                                                                                                                           |
+| BLOCKED_MIME_TYPES          | Comma separated list of MIME types that will be blocked from being uploaded                                                                                                                                                                                                                           |
 | CLAM_PATH                   | The path to your Clam Antivirus installation                                                                                                                                                                                                                                                          |
 | MS_DEFENDER_PATH            | The path to your MS Defender Antivirus installation                                                                                                                                                                                                                                                   |
 | UPLOAD_SECRET               | A secret passcode you can set, when used as on the upload as a query paramater `secret_token`, the file will have no expiry and will persist forever                                                                                                                                                  |
@@ -86,10 +86,10 @@ Optional Settings
 | HOME_PAGE_FILE_COUNTER      | This controls the file counter on the home page, the values can be `static`, `dynamic`, `off`. `static` means that the websocket is disabled and the file count will be static, `dynamic` means the file count will increase without reloading, and `off` means this is hidden. defaults to `dynamic` |
 | DATABASE_TYPE               | This controls what database you want, select from `postgres` and `sqlite`, if you are using sqlite, you do not need to start `postgres` from the docker-compose and can be removed before starting it                                                                                                 |
 | ALBUM_FILE_LIMIT            | This controls the number of files that can be associated with an album for normal buckets, if missing defaults to 256                                                                                                                                                                                 |
-| TRUSTED_UPLOADER_IPS        | A comma seperated list of ips that are trusted to extra the ip from a custom `x-real-ip` header                                                                                                                                                                                                       |
+| TRUSTED_UPLOADER_IPS        | A comma separated list of ips that are trusted to extra the ip from a custom `x-real-ip` header                                                                                                                                                                                                       |
 | VIRUSTOTAL_KEY              | The API Key to use for calls to virustotal                                                                                                                                                                                                                                                            |
 | VIRUSTOTAL_REPUTATION_LIMIT | This is a value from 0 (requires almost no malicious reports) to 9 (will pass with 90% malicious reports) to decide if the file should be deleted                                                                                                                                                     |
-| DANGEROUS_MIME_TYPES        | A comma seperated list of mime types that will be subjected to file reputation check                                                                                                                                                                                                                  |
+| DANGEROUS_MIME_TYPES        | A comma separated list of mime types that will be subjected to file reputation check                                                                                                                                                                                                                  |
 | FILE_REPUTATION_CRON        | This allows you to set a custom cron schedule to check recent uploads                                                                                                                                                                                                                                 |
 | FRONT_END_URL               | The URL for the Next.js frontend application. Used for protected file URLs and authentication redirects                                                                                                                                                                                               |
 | COOKIE_DOMAIN               | The domain to use for session cookies. Should match your deployment domain                                                                                                                                                                                                                            |
@@ -131,7 +131,7 @@ For this you will need a virustotal API key and to set the following in the .env
 |-----------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
 | VIRUSTOTAL_KEY              | The API Key to use for calls to virustotal                                                                                                        |
 | VIRUSTOTAL_REPUTATION_LIMIT | This is a value from 0 (requires almost no malicious reports) to 9 (will pass with 90% malicious reports) to decide if the file should be deleted |
-| DANGEROUS_MIME_TYPES        | A comma seperated list of mime types that will be subjected to file reputation check                                                              |
+| DANGEROUS_MIME_TYPES        | A comma separated list of mime types that will be subjected to file reputation check                                                              |
 | FILE_REPUTATION_CRON        | This allows you to set a custom cron schedule to check recent uploads                                                                             |
 
 ### Frontend Setup
